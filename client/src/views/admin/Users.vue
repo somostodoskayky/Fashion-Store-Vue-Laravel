@@ -1,5 +1,86 @@
 <template>
   <div>
+    <!-- form -->
+    <div>
+      <div class="mt-4">
+        <h2 class="text-xl font-semibold leading-tight text-gray-700 my-3">
+          Add new user
+        </h2>
+        <div class="p-6 bg-white rounded-md shadow-md">
+          <h2 class="text-lg font-semibold text-gray-700 capitalize">
+            Users settings
+          </h2>
+
+          <form @submit.prevent="register">
+            <div class="grid grid-cols-1 gap-6 mt-4 sm:grid-cols-2">
+              <!-- username -->
+              <div>
+                <label class="text-gray-700" for="username">Username</label>
+                <input
+                  class="bg-gray-50 border border-gray-300 text-gray-900 my-2 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 focus:outline-none block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  type="text"
+                  name="username"
+                  v-model="formData.name"
+                  required
+                />
+              </div>
+
+              <!-- email -->
+              <div>
+                <label class="text-gray-700" for="emailAddress"
+                  >Email Address</label
+                >
+                <input
+                  class="bg-gray-50 border border-gray-300 text-gray-900 my-2 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 focus:outline-none block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  type="email"
+                  name="email"
+                  v-model="formData.email"
+                  required
+                />
+              </div>
+
+              <!-- password -->
+              <div>
+                <label class="text-gray-700" for="password">Password</label>
+                <input
+                  class="bg-gray-50 border border-gray-300 text-gray-900 my-2 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 focus:outline-none block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  type="password"
+                  name="password"
+                  v-model="formData.password"
+                  required
+                />
+              </div>
+
+              <!-- role -->
+              <div>
+                <label class="text-gray-700" for="role">Role</label>
+                <select
+                  id="role"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 my-3 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 focus:outline-none block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  name="role"
+                  v-model="formData.role"
+                  required
+                >
+                  <option value="">Select Role</option>
+                  <option value="super_admin">Super Admin</option>
+                  <option value="admin">Admin</option>
+                  <option value="editor">Editor</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex justify-end mt-4">
+              <button
+                class="px-4 py-2 text-gray-200 bg-gray-800 rounded-md hover:bg-gray-700 focus:outline-none focus:bg-gray-700"
+              >
+                Save
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- table -->
     <div>
       <div class="mt-8">
         <div class="mt-6">
@@ -208,7 +289,18 @@ export default {
           statusColor: "red",
         },
       ],
+      formData: {
+        name: "",
+        email: "",
+        password: "",
+        role: "",
+      },
     };
+  },
+  methods: {
+    register() {
+      console.log(this.formData);
+    },
   },
 };
 </script>
