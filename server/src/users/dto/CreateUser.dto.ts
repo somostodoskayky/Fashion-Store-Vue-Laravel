@@ -5,12 +5,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
-
-enum UserRole {
-  SUPER_ADMIN = 'SUPER_ADMIN',
-  ADMIN = 'ADMIN',
-  EDITOR = 'EDITOR',
-}
+import { UserRole } from './UserRole';
 
 export class CreateUserDto {
   @IsNotEmpty()
